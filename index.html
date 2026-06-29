@@ -158,6 +158,23 @@
 
       </nav>
 
+      <!-- Download & Share section -->
+      <div class="drawer-package" role="region" aria-label="Download SCORM package">
+        <div class="drawer-package-label">📦 SCORM PACKAGE</div>
+        <p class="drawer-package-desc">Upload to LearnWorlds or any SCORM-compatible LMS.</p>
+        <div class="drawer-package-actions">
+          <a href="f1-precision-leadership-circuit3.zip"
+             download="f1-precision-leadership-circuit3.zip"
+             class="btn btn-primary btn-sm drawer-download-btn"
+             aria-label="Download SCORM package">
+            ⬇ Download
+          </a>
+          <button id="drawer-share-btn" class="btn btn-ghost btn-sm" aria-label="Share this module">
+            ↗ Share
+          </button>
+        </div>
+      </div>
+
       <div class="drawer-footer">
         <span class="drawer-footer-label">Total Points</span>
         <span class="drawer-footer-points mono" id="drawer-points" aria-live="polite">0 pts</span>
@@ -991,6 +1008,59 @@
 
       <div id="completion-container" class="completion-container">
         <!-- Fully populated by JS -->
+      </div>
+
+      <!-- Download & Share panel — always visible on completion screen -->
+      <div class="download-share-panel glass-card" id="download-share-panel" aria-label="Download and share options">
+        <div class="dsp-header">
+          <span class="dsp-icon" aria-hidden="true">📦</span>
+          <div class="dsp-title-group">
+            <h3 class="dsp-title">Take this with you</h3>
+            <p class="dsp-subtitle">Download the SCORM package to deploy in any LMS, or share the module link.</p>
+          </div>
+        </div>
+
+        <div class="dsp-actions">
+          <!-- Download ZIP -->
+          <a href="f1-precision-leadership-circuit3.zip"
+             download="f1-precision-leadership-circuit3.zip"
+             class="btn btn-primary dsp-btn"
+             id="download-scorm-btn"
+             aria-label="Download SCORM package ZIP file">
+            <span class="dsp-btn-icon" aria-hidden="true">⬇</span>
+            <span class="dsp-btn-text">
+              <span class="dsp-btn-label">Download SCORM Package</span>
+              <span class="dsp-btn-meta">81 KB · LearnWorlds ready</span>
+            </span>
+          </a>
+
+          <!-- Share -->
+          <button class="btn btn-ghost dsp-btn" id="share-module-btn" aria-label="Share this module">
+            <span class="dsp-btn-icon" aria-hidden="true">↗</span>
+            <span class="dsp-btn-text">
+              <span class="dsp-btn-label">Share Module</span>
+              <span class="dsp-btn-meta">Copy link or share directly</span>
+            </span>
+          </button>
+        </div>
+
+        <!-- Share success / clipboard feedback -->
+        <div id="share-feedback" class="share-feedback hidden" aria-live="polite" role="status">
+          <span class="share-feedback-icon">✓</span>
+          <span id="share-feedback-text">Link copied to clipboard</span>
+        </div>
+
+        <!-- LMS installation hint -->
+        <details class="dsp-details">
+          <summary class="dsp-details-summary">How to upload to LearnWorlds</summary>
+          <ol class="dsp-steps">
+            <li>Download the SCORM package above</li>
+            <li>In LearnWorlds, go to <strong>Courses → Add new course → SCORM</strong></li>
+            <li>Upload <code>f1-precision-leadership-circuit3.zip</code></li>
+            <li>Set completion threshold to <strong>70%</strong> (as defined in the manifest)</li>
+            <li>Publish and assign to your learner groups</li>
+          </ol>
+        </details>
       </div>
 
     </section><!-- /#screen-complete -->

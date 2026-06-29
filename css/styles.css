@@ -3987,3 +3987,235 @@ p {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ================================================================
+   === DOWNLOAD & SHARE PANEL
+   ================================================================ */
+
+/* Completion screen panel */
+.download-share-panel {
+  max-width: 700px;
+  margin: 2rem auto 4rem;
+  padding: 2rem;
+  border: 1px solid var(--glass-border);
+  border-top: 3px solid var(--racing-green);
+}
+
+.dsp-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.dsp-icon {
+  font-size: 2rem;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.dsp-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--white);
+  margin: 0 0 0.3rem;
+}
+
+.dsp-subtitle {
+  font-size: 0.85rem;
+  color: var(--silver);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.dsp-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+/* Tall button with icon + label + meta line */
+.dsp-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1.25rem;
+  text-decoration: none;
+  min-width: 220px;
+  flex: 1;
+  text-align: left;
+}
+
+.dsp-btn-icon {
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.dsp-btn-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.dsp-btn-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.dsp-btn-meta {
+  font-size: 0.7rem;
+  opacity: 0.7;
+  font-family: 'Courier New', monospace;
+  letter-spacing: 0.05em;
+  text-transform: none;
+  font-weight: 400;
+}
+
+/* Share feedback strip */
+.share-feedback {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  background: var(--racing-green-glow);
+  border: 1px solid var(--racing-green);
+  border-radius: 8px;
+  color: var(--racing-green);
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+  animation: slide-in-up 0.25s ease;
+}
+
+.share-feedback.share-feedback--error {
+  background: rgba(255, 59, 59, 0.1);
+  border-color: var(--error);
+  color: var(--error);
+}
+
+.share-feedback-icon {
+  font-weight: bold;
+}
+
+/* Installation steps accordion */
+.dsp-details {
+  margin-top: 1rem;
+  border-top: 1px solid var(--glass-border);
+  padding-top: 1rem;
+}
+
+.dsp-details-summary {
+  cursor: pointer;
+  font-size: 0.8rem;
+  color: var(--silver);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  user-select: none;
+  transition: color 0.2s;
+}
+
+.dsp-details-summary::before {
+  content: '▶';
+  font-size: 0.6rem;
+  transition: transform 0.2s;
+  color: var(--orange);
+}
+
+.dsp-details[open] .dsp-details-summary::before {
+  transform: rotate(90deg);
+}
+
+.dsp-details-summary:hover {
+  color: var(--white);
+}
+
+.dsp-steps {
+  margin: 1rem 0 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.dsp-steps li {
+  font-size: 0.85rem;
+  color: var(--silver);
+  line-height: 1.5;
+}
+
+.dsp-steps code {
+  font-family: 'Courier New', monospace;
+  font-size: 0.8rem;
+  background: rgba(255,255,255,0.08);
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+  color: var(--orange);
+}
+
+.dsp-steps strong {
+  color: var(--white);
+}
+
+/* ----------------------------------------------------------------
+   DRAWER package section
+   ---------------------------------------------------------------- */
+.drawer-package {
+  margin: 0 1rem 0.5rem;
+  padding: 1rem;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-top: 2px solid var(--racing-green);
+  border-radius: var(--radius);
+}
+
+.drawer-package-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  color: var(--racing-green);
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+
+.drawer-package-desc {
+  font-size: 0.78rem;
+  color: var(--silver);
+  margin: 0 0 0.75rem;
+  line-height: 1.4;
+}
+
+.drawer-package-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.btn-sm {
+  padding: 0.45rem 0.85rem;
+  font-size: 0.75rem;
+  border-radius: 8px;
+  flex: 1;
+  justify-content: center;
+  text-align: center;
+  text-decoration: none;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .dsp-actions {
+    flex-direction: column;
+  }
+  .dsp-btn {
+    min-width: unset;
+  }
+}
+
+/* Print: hide download panel */
+@media print {
+  .download-share-panel { display: none !important; }
+}

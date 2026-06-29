@@ -1981,4 +1981,60 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
 
+  // ============================================================
+  // DOWNLOAD & SHARE
+  // ============================================================
+
+  /**
+   * Share the module using the Web Share API (mobile/modern browsers)
+   * Falls back to copying the URL to clipboard on desktop.
+   */
+  const shareModule = async () => {
+    const shareData = {
+      title: 'F1 Precision Leadership™ — Circuit 3: Monte Carlo',
+      text: 'Managing Personal Productivity — an interactive SCORM learning module for emerging leaders.',
+      url: window.location.href
+    };
+
+    if (navigator.share) {
+      try {
+        await navigator.share(shareData);
+      } catch (e) {
+        // User cancelled — no action needed
+        if (e.name !== 'AbortError') showShareFeedback('Share failed. Try copying the link manually.', true);
+      }
+    } else {
+      // Clipboard fallback
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        showShareFeedback('Link copied to clipboard!');
+      } catch (e) {
+        // Final fallback — prompt with the URL
+        window.prompt('Copy this link:', window.location.href);
+      }
+    }
+  };
+
+  /** Show the share feedback strip below the buttons */
+  const showShareFeedback = (message, isError = false) => {
+    const fb = document.getElementById('share-feedback');
+    const txt = document.getElementById('share-feedback-text');
+    if (!fb || !txt) return;
+    txt.textContent = message;
+    fb.classList.remove('hidden');
+    fb.classList.toggle('share-feedback--error', isError);
+    setTimeout(() => fb.classList.add('hidden'), 3500);
+  };
+
+  // Wire up share buttons (completion screen + drawer)
+  const wireShareButtons = () => {
+    const completionShareBtn = document.getElementById('share-module-btn');
+    if (completionShareBtn) completionShareBtn.addEventListener('click', shareModule);
+
+    const drawerShareBtn = document.getElementById('drawer-share-btn');
+    if (drawerShareBtn) drawerShareBtn.addEventListener('click', shareModule);
+  };
+
+  wireShareButtons();
+
 });
