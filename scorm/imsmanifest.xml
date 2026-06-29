@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ============================================================
+     F1 PRECISION LEADERSHIP™ — SCORM 1.2 Manifest
+     Circuit 3: Monte Carlo — Managing Personal Productivity
+
+     LearnWorlds Compatible | SCORM 1.2 Standard
+     Generated: 2024
+     ============================================================ -->
+<manifest identifier="f1pl-circuit3-monte-carlo" version="1.0"
+  xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2"
+  xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://www.imsproject.org/xsd/imscp_rootv1p1p2 imscp_rootv1p1p2.xsd
+                      http://www.adlnet.org/xsd/adlcp_rootv1p2 adlcp_rootv1p2.xsd">
+
+  <metadata>
+    <schema>ADL SCORM</schema>
+    <schemaversion>1.2</schemaversion>
+    <adlcp:location>imsmanifest.xml</adlcp:location>
+  </metadata>
+
+  <organizations default="f1pl_org">
+    <organization identifier="f1pl_org">
+      <title>F1 Precision Leadership™ — Circuit 3: Monte Carlo — Managing Personal Productivity</title>
+      <item identifier="f1pl_item" identifierref="f1pl_resource">
+        <title>Circuit 3: Monte Carlo — Managing Personal Productivity</title>
+        <adlcp:prerequisites type="aicc_script">satisfied</adlcp:prerequisites>
+        <adlcp:maxtimeallowed>9999</adlcp:maxtimeallowed>
+        <adlcp:timelimitaction>continue,message</adlcp:timelimitaction>
+        <adlcp:masteryscore>70</adlcp:masteryscore>
+        <adlcp:datafromlms></adlcp:datafromlms>
+      </item>
+    </organization>
+  </organizations>
+
+  <resources>
+    <resource identifier="f1pl_resource"
+              type="webcontent"
+              adlcp:scormtype="sco"
+              href="index.html">
+
+      <!-- Core Application Files -->
+      <file href="index.html"/>
+      <file href="css/styles.css"/>
+      <file href="js/content.js"/>
+      <file href="js/scorm.js"/>
+      <file href="js/engine.js"/>
+      <file href="js/app.js"/>
+
+      <!-- Asset Placeholders -->
+      <file href="assets/images/placeholder.svg"/>
+      <file href="assets/icons/icons.svg"/>
+
+    </resource>
+  </resources>
+
+</manifest>

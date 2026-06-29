@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0D1420"/>
+      <stop offset="100%" style="stop-color:#1A2840"/>
+    </linearGradient>
+    <linearGradient id="stripe" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#00C853;stop-opacity:0.3"/>
+      <stop offset="100%" style="stop-color:#FF6B00;stop-opacity:0.3"/>
+    </linearGradient>
+  </defs>
+  <!-- Background -->
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <!-- Racing stripe accent -->
+  <rect x="0" y="0" width="8" height="450" fill="#00C853" opacity="0.8"/>
+  <!-- Grid lines suggestion -->
+  <line x1="0" y1="150" x2="800" y2="150" stroke="#ffffff" stroke-opacity="0.05" stroke-width="1"/>
+  <line x1="0" y1="300" x2="800" y2="300" stroke="#ffffff" stroke-opacity="0.05" stroke-width="1"/>
+  <line x1="200" y1="0" x2="200" y2="450" stroke="#ffffff" stroke-opacity="0.05" stroke-width="1"/>
+  <line x1="400" y1="0" x2="400" y2="450" stroke="#ffffff" stroke-opacity="0.05" stroke-width="1"/>
+  <line x1="600" y1="0" x2="600" y2="450" stroke="#ffffff" stroke-opacity="0.05" stroke-width="1"/>
+  <!-- F1 wheel graphic (simplified) -->
+  <circle cx="400" cy="225" r="120" fill="none" stroke="#00C853" stroke-width="3" stroke-opacity="0.4"/>
+  <circle cx="400" cy="225" r="80" fill="none" stroke="#FF6B00" stroke-width="2" stroke-opacity="0.3"/>
+  <circle cx="400" cy="225" r="40" fill="#1A2840" stroke="#00C853" stroke-width="2" stroke-opacity="0.6"/>
+  <!-- Spokes -->
+  <line x1="400" y1="105" x2="400" y2="345" stroke="#00C853" stroke-width="1.5" stroke-opacity="0.3"/>
+  <line x1="280" y1="225" x2="520" y2="225" stroke="#00C853" stroke-width="1.5" stroke-opacity="0.3"/>
+  <line x1="315" y1="140" x2="485" y2="310" stroke="#00C853" stroke-width="1.5" stroke-opacity="0.3"/>
+  <line x1="485" y1="140" x2="315" y2="310" stroke="#00C853" stroke-width="1.5" stroke-opacity="0.3"/>
+  <!-- Centre dot -->
+  <circle cx="400" cy="225" r="8" fill="#00C853"/>
+  <!-- Label -->
+  <text x="400" y="390" text-anchor="middle" font-family="'Courier New', monospace" font-size="14" fill="#9EAFC2" letter-spacing="4">IMAGE PLACEHOLDER</text>
+  <text x="400" y="412" text-anchor="middle" font-family="'Courier New', monospace" font-size="10" fill="#9EAFC2" opacity="0.5" letter-spacing="2">F1 PRECISION LEADERSHIP™</text>
+</svg>

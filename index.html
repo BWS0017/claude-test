@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="F1 Precision Leadership™ Circuit 3: Monte Carlo — Managing Personal Productivity" />
+  <title>F1 Precision Leadership™ | Circuit 3: Monte Carlo</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       PIT WALL NAV
+  ============================================================ -->
+  <nav id="main-nav" class="pit-wall-nav hidden" aria-label="Module navigation">
+
+    <!-- Brand -->
+    <div class="nav-brand" aria-label="F1 Precision Leadership">
+      <span class="nav-flag" aria-hidden="true">🏁</span>
+      <div class="nav-brand-text">
+        <span class="nav-module">F1 PRECISION LEADERSHIP™</span>
+        <span class="nav-circuit">Circuit 3 · Monte Carlo</span>
+      </div>
+    </div>
+
+    <!-- Lap indicators -->
+    <div class="lap-indicators" role="list" aria-label="Learning laps">
+
+      <div class="lap-dot" data-lap="1" role="listitem" aria-label="Lap 1: Inspection">
+        <span class="lap-num">1</span>
+        <span class="lap-label">Inspection</span>
+      </div>
+
+      <div class="lap-connector" aria-hidden="true"></div>
+
+      <div class="lap-dot" data-lap="2" role="listitem" aria-label="Lap 2: Circuit">
+        <span class="lap-num">2</span>
+        <span class="lap-label">Circuit</span>
+      </div>
+
+      <div class="lap-connector" aria-hidden="true"></div>
+
+      <div class="lap-dot" data-lap="3" role="listitem" aria-label="Lap 3: Strategy">
+        <span class="lap-num">3</span>
+        <span class="lap-label">Strategy</span>
+      </div>
+
+      <div class="lap-connector" aria-hidden="true"></div>
+
+      <div class="lap-dot" data-lap="4" role="listitem" aria-label="Lap 4: Race">
+        <span class="lap-num">4</span>
+        <span class="lap-label">Race</span>
+      </div>
+
+    </div>
+
+    <!-- Telemetry -->
+    <div class="nav-telemetry" aria-label="Session telemetry">
+
+      <div class="telemetry-item" aria-label="Points">
+        <span class="telemetry-value mono" id="nav-points" aria-live="polite">0</span>
+        <span class="telemetry-label">Points</span>
+      </div>
+
+      <div class="telemetry-item" aria-label="Elapsed time">
+        <span class="telemetry-value mono" id="nav-timer" aria-live="polite">00:00</span>
+        <span class="telemetry-label">Timer</span>
+      </div>
+
+      <div class="telemetry-item" aria-label="Module progress">
+        <span class="telemetry-value mono" id="nav-progress" aria-live="polite">0%</span>
+        <span class="telemetry-label">Progress</span>
+      </div>
+
+      <button id="pit-lane-btn" class="pit-lane-btn btn" aria-expanded="false" aria-controls="pit-lane-drawer" aria-label="Open pit lane navigation">
+        <span aria-hidden="true">🔧</span> PIT LANE
+      </button>
+
+    </div>
+
+  </nav>
+
+  <!-- ============================================================
+       PIT LANE DRAWER
+  ============================================================ -->
+  <div id="pit-lane-drawer" class="pit-lane-drawer" aria-hidden="true" role="dialog" aria-label="Pit lane navigation menu" aria-modal="true">
+
+    <div class="drawer-overlay" id="drawer-overlay" aria-hidden="true"></div>
+
+    <div class="drawer-panel" role="document">
+
+      <div class="drawer-header">
+        <span class="drawer-title">PIT LANE</span>
+        <button class="drawer-close btn btn-ghost" id="pit-lane-close" aria-label="Close pit lane menu">✕</button>
+      </div>
+
+      <nav class="drawer-nav" aria-label="Screen navigation">
+
+        <button class="drawer-item" data-nav-target="screen-welcome" aria-label="Navigate to Welcome">
+          <span class="drawer-icon" aria-hidden="true">🏎</span>
+          <span class="drawer-item-label">Welcome</span>
+          <span class="drawer-status" id="drawer-status-welcome" aria-label="Status: not started"></span>
+        </button>
+
+        <button class="drawer-item" data-nav-target="screen-lap1" aria-label="Navigate to Lap 1: Self-Assessment">
+          <span class="drawer-icon" aria-hidden="true">📋</span>
+          <span class="drawer-item-label">Lap 1 – Self-Assessment</span>
+          <span class="drawer-status" id="drawer-status-lap1" aria-label="Status: not started"></span>
+        </button>
+
+        <button class="drawer-item" data-nav-target="screen-lap2" aria-label="Navigate to Lap 2: The Circuit">
+          <span class="drawer-icon" aria-hidden="true">🗺</span>
+          <span class="drawer-item-label">Lap 2 – The Circuit</span>
+          <span class="drawer-status" id="drawer-status-lap2" aria-label="Status: not started"></span>
+        </button>
+
+        <button class="drawer-item" data-nav-target="screen-lap3" aria-label="Navigate to Lap 3: Strategy Lab">
+          <span class="drawer-icon" aria-hidden="true">🧩</span>
+          <span class="drawer-item-label">Lap 3 – Strategy Lab</span>
+          <span class="drawer-status" id="drawer-status-lap3" aria-label="Status: not started"></span>
+        </button>
+
+        <button class="drawer-item" data-nav-target="screen-lap4" aria-label="Navigate to Lap 4: Race Simulation">
+          <span class="drawer-icon" aria-hidden="true">🏁</span>
+          <span class="drawer-item-label">Lap 4 – Race Simulation</span>
+          <span class="drawer-status" id="drawer-status-lap4" aria-label="Status: not started"></span>
+        </button>
+
+        <button class="drawer-item" data-nav-target="screen-pitchallenge" aria-label="Navigate to Pit Stop Challenge">
+          <span class="drawer-icon" aria-hidden="true">⚡</span>
+          <span class="drawer-item-label">Pit Stop Challenge</span>
+          <span class="drawer-status" id="drawer-status-pitchallenge" aria-label="Status: not started"></span>
+        </button>
+
+        <button class="drawer-item" data-nav-target="screen-coaching" aria-label="Navigate to Coaching Session">
+          <span class="drawer-icon" aria-hidden="true">💬</span>
+          <span class="drawer-item-label">Coaching Session</span>
+          <span class="drawer-status" id="drawer-status-coaching" aria-label="Status: not started"></span>
+        </button>
+
+        <button class="drawer-item" data-nav-target="screen-debrief" aria-label="Navigate to Debrief">
+          <span class="drawer-icon" aria-hidden="true">📊</span>
+          <span class="drawer-item-label">Debrief</span>
+          <span class="drawer-status" id="drawer-status-debrief" aria-label="Status: not started"></span>
+        </button>
+
+        <button class="drawer-item" data-nav-target="screen-actionplan" aria-label="Navigate to Action Plan">
+          <span class="drawer-icon" aria-hidden="true">📋</span>
+          <span class="drawer-item-label">Action Plan</span>
+          <span class="drawer-status" id="drawer-status-actionplan" aria-label="Status: not started"></span>
+        </button>
+
+        <button class="drawer-item" data-nav-target="screen-complete" aria-label="Navigate to Completion">
+          <span class="drawer-icon" aria-hidden="true">🏆</span>
+          <span class="drawer-item-label">Completion</span>
+          <span class="drawer-status" id="drawer-status-complete" aria-label="Status: not started"></span>
+        </button>
+
+      </nav>
+
+      <div class="drawer-footer">
+        <span class="drawer-footer-label">Total Points</span>
+        <span class="drawer-footer-points mono" id="drawer-points" aria-live="polite">0 pts</span>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ============================================================
+       TOAST NOTIFICATIONS
+  ============================================================ -->
+  <div id="toast-container" aria-live="assertive" aria-atomic="true" role="status"></div>
+
+  <!-- ============================================================
+       ACHIEVEMENT POPUP
+  ============================================================ -->
+  <div id="achievement-popup" class="achievement-popup" role="alert" aria-live="polite" aria-atomic="true">
+    <div class="achievement-inner">
+      <div class="achievement-icon" id="achievement-icon" aria-hidden="true"></div>
+      <div class="achievement-text">
+        <span class="achievement-label">ACHIEVEMENT UNLOCKED</span>
+        <span class="achievement-title" id="achievement-title"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       CONFETTI
+  ============================================================ -->
+  <div id="confetti-container" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       MAIN CONTENT — SCREENS
+  ============================================================ -->
+  <main id="main-content">
+
+    <!-- ========================
+         SCREEN: WELCOME
+    ======================== -->
+    <section id="screen-welcome" class="screen active" aria-label="Welcome screen">
+
+      <div class="welcome-garage">
+
+        <div class="garage-bg" aria-hidden="true"></div>
+
+        <div class="welcome-content">
+
+          <span class="welcome-badge" role="text">CIRCUIT 3 · MONTE CARLO</span>
+
+          <h1 class="welcome-title">
+            <span class="title-f1">F1</span>
+            <span class="title-main">PRECISION LEADERSHIP™</span>
+          </h1>
+
+          <h2 class="welcome-subtitle">Managing Personal Productivity</h2>
+
+          <!-- Race Director Card -->
+          <div class="race-director-card glass-card" role="region" aria-label="Race director briefing">
+            <div class="director-avatar" aria-hidden="true">
+              <span class="avatar-ring"></span>
+              🎯
+            </div>
+            <div class="director-message">
+              <div class="director-title">RACE DIRECTOR</div>
+              <p id="welcome-message" class="director-text">
+                Welcome to Circuit 3. The Monaco street circuit demands absolute precision — every corner,
+                every braking point, every second counts. Today you'll master the same disciplines that
+                separate championship-winning drivers from the rest: ruthless prioritisation, strategic
+                energy management, and decisive action under pressure. Strap in. Your championship run starts now.
+              </p>
+            </div>
+          </div>
+
+          <!-- CTA buttons -->
+          <div class="welcome-actions">
+            <button id="start-engine-btn" class="btn btn-primary btn-large engine-btn" aria-label="Start the module">
+              <span aria-hidden="true">🚀</span> START ENGINE
+            </button>
+            <button id="objectives-btn" class="btn btn-ghost" aria-expanded="false" aria-controls="objectives-panel" aria-label="View learning objectives">
+              📋 VIEW OBJECTIVES
+            </button>
+          </div>
+
+          <!-- Objectives panel -->
+          <div id="objectives-panel" class="objectives-panel glass-card hidden" role="region" aria-label="Learning objectives">
+            <h3>Circuit 3 Objectives</h3>
+            <ul id="objectives-list" class="objectives-list" aria-label="List of learning objectives">
+              <li>Assess your current personal productivity baseline</li>
+              <li>Apply the Eisenhower Matrix to prioritise tasks effectively</li>
+              <li>Design an energy-optimised daily schedule</li>
+              <li>Identify and eliminate common productivity blind spots</li>
+              <li>Make rapid, high-quality decisions under time pressure</li>
+              <li>Build a 30-day personal productivity action plan</li>
+            </ul>
+          </div>
+
+          <!-- Meta info -->
+          <div class="welcome-meta" role="list" aria-label="Module information">
+            <div class="meta-item" role="listitem">
+              <span class="meta-icon" aria-hidden="true">⏱</span>
+              <span>45 minutes</span>
+            </div>
+            <div class="meta-item" role="listitem">
+              <span class="meta-icon" aria-hidden="true">⭐</span>
+              <span>500 points available</span>
+            </div>
+            <div class="meta-item" role="listitem">
+              <span class="meta-icon" aria-hidden="true">🎯</span>
+              <span>6 objectives</span>
+            </div>
+          </div>
+
+        </div><!-- /.welcome-content -->
+
+      </div><!-- /.welcome-garage -->
+
+    </section><!-- /#screen-welcome -->
+
+
+    <!-- ========================
+         SCREEN: LAP 1
+    ======================== -->
+    <section id="screen-lap1" class="screen" aria-label="Lap 1: Self-Assessment">
+
+      <div class="screen-header">
+        <div class="lap-badge">LAP 1</div>
+        <h2 class="screen-title">Productivity Self-Assessment</h2>
+        <p class="screen-subtitle">Rate yourself honestly across key productivity dimensions</p>
+      </div>
+
+      <div class="lap1-container">
+
+        <!-- Phase: Assessment -->
+        <div id="lap1-assessment" class="lap1-phase active">
+
+          <div class="assessment-intro glass-card" role="region" aria-label="Assessment instructions">
+            <h3>Your Telemetry Check</h3>
+            <p>
+              Before every race, engineers run a full system diagnostic. Rate yourself on each
+              dimension — 1 (needs immediate attention) to 10 (championship level). Be honest:
+              accurate data leads to better strategy.
+            </p>
+          </div>
+
+          <div id="assessment-grid" class="assessment-grid" role="group" aria-label="Self-assessment sliders">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="assessment-actions">
+            <button id="submit-assessment-btn" class="btn btn-primary" disabled aria-label="Submit assessment and view results" aria-disabled="true">
+              VIEW RESULTS →
+            </button>
+          </div>
+
+        </div><!-- /#lap1-assessment -->
+
+        <!-- Phase: Results -->
+        <div id="lap1-results" class="lap1-phase hidden" role="region" aria-label="Assessment results">
+
+          <div class="results-dashboard">
+
+            <div class="dashboard-main">
+
+              <!-- Gauge -->
+              <div class="performance-gauge glass-card" role="img" aria-label="Overall performance gauge">
+                <div class="gauge-title">Overall Readiness</div>
+                <div class="gauge-display">
+                  <svg id="gauge-svg" class="gauge-svg" viewBox="0 0 200 200" aria-hidden="true">
+                    <circle class="gauge-track" cx="100" cy="100" r="80" />
+                    <circle id="gauge-fill" class="gauge-fill" cx="100" cy="100" r="80"
+                      transform="rotate(-90 100 100)"
+                      stroke-dasharray="502 502"
+                      stroke-dashoffset="502" />
+                    <text id="gauge-score" class="gauge-score" x="100" y="108" text-anchor="middle">0</text>
+                    <text class="gauge-label-text" x="100" y="130" text-anchor="middle">/ 10</text>
+                  </svg>
+                </div>
+                <div id="gauge-rating" class="gauge-rating" aria-live="polite"></div>
+              </div>
+
+              <!-- Radar Chart -->
+              <div class="radar-section glass-card" role="img" aria-label="Competency radar chart">
+                <div class="radar-title">Competency Radar</div>
+                <svg id="radar-chart" class="radar-chart" viewBox="0 0 300 300" aria-hidden="true">
+                  <!-- Populated by JS -->
+                </svg>
+              </div>
+
+            </div><!-- /.dashboard-main -->
+
+            <!-- Breakdown -->
+            <div class="results-breakdown glass-card" role="region" aria-label="Detailed results breakdown">
+              <h3>Dimension Breakdown</h3>
+              <div id="results-list" aria-label="Results list">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <!-- Reflection Questions -->
+            <div class="reflection-section glass-card" role="region" aria-label="Reflection questions">
+              <h3>Pit Wall Reflection</h3>
+              <div id="reflection-questions">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+          </div><!-- /.results-dashboard -->
+
+          <div class="lap-complete-actions">
+            <button id="lap1-complete-btn" class="btn btn-primary btn-large" aria-label="Complete Lap 1 and proceed to Lap 2">
+              COMPLETE LAP 1 →
+            </button>
+          </div>
+
+        </div><!-- /#lap1-results -->
+
+      </div><!-- /.lap1-container -->
+
+    </section><!-- /#screen-lap1 -->
+
+
+    <!-- ========================
+         SCREEN: LAP 2
+    ======================== -->
+    <section id="screen-lap2" class="screen" aria-label="Lap 2: The Circuit">
+
+      <div class="screen-header">
+        <div class="lap-badge">LAP 2</div>
+        <h2 class="screen-title">The Productivity Circuit</h2>
+        <p class="screen-subtitle">Navigate 5 pit stops to master each productivity system</p>
+      </div>
+
+      <div class="circuit-container">
+
+        <!-- Track SVG -->
+        <div class="circuit-track" id="circuit-track" role="img" aria-label="Interactive circuit map with 5 pit stops">
+          <svg class="track-svg" viewBox="0 0 900 500" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- Track outline -->
+            <path d="M 100 400 Q 100 100 200 80 Q 400 40 600 80 Q 750 100 800 200 Q 850 300 750 380 Q 650 440 500 440 Q 350 460 200 430 Q 130 415 100 400 Z"
+              fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="60" stroke-linejoin="round" />
+            <path d="M 100 400 Q 100 100 200 80 Q 400 40 600 80 Q 750 100 800 200 Q 850 300 750 380 Q 650 440 500 440 Q 350 460 200 430 Q 130 415 100 400 Z"
+              fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="2" stroke-linejoin="round" />
+            <!-- Start/finish line -->
+            <line x1="95" y1="380" x2="95" y2="420" stroke="#FF6B00" stroke-width="4" />
+            <text x="60" y="395" fill="#FF6B00" font-size="10" font-family="Courier New">START</text>
+
+            <!-- Pit Stop Markers — populated/enhanced by JS, these are base positions -->
+            <g class="pit-stop-marker" data-stop="1" data-stop-id="ps1" tabindex="0" role="button"
+               aria-label="Pit Stop 1: Energy Architecture — click to open" style="cursor:pointer">
+              <circle cx="220" cy="120" r="22" fill="rgba(0,200,83,0.15)" stroke="#9EAFC2" stroke-width="2" />
+              <circle cx="220" cy="120" r="14" fill="#1A2840" />
+              <text x="220" y="126" text-anchor="middle" fill="#9EAFC2" font-size="14" font-weight="bold" font-family="Courier New">1</text>
+            </g>
+
+            <g class="pit-stop-marker" data-stop="2" data-stop-id="ps2" tabindex="0" role="button"
+               aria-label="Pit Stop 2: Priority Engine — click to open" style="cursor:pointer">
+              <circle cx="480" cy="70" r="22" fill="rgba(0,200,83,0.15)" stroke="#9EAFC2" stroke-width="2" />
+              <circle cx="480" cy="70" r="14" fill="#1A2840" />
+              <text x="480" y="76" text-anchor="middle" fill="#9EAFC2" font-size="14" font-weight="bold" font-family="Courier New">2</text>
+            </g>
+
+            <g class="pit-stop-marker" data-stop="3" data-stop-id="ps3" tabindex="0" role="button"
+               aria-label="Pit Stop 3: Time Blocking — click to open" style="cursor:pointer">
+              <circle cx="770" cy="190" r="22" fill="rgba(0,200,83,0.15)" stroke="#9EAFC2" stroke-width="2" />
+              <circle cx="770" cy="190" r="14" fill="#1A2840" />
+              <text x="770" y="196" text-anchor="middle" fill="#9EAFC2" font-size="14" font-weight="bold" font-family="Courier New">3</text>
+            </g>
+
+            <g class="pit-stop-marker" data-stop="4" data-stop-id="ps4" tabindex="0" role="button"
+               aria-label="Pit Stop 4: Focus Protocols — click to open" style="cursor:pointer">
+              <circle cx="700" cy="390" r="22" fill="rgba(0,200,83,0.15)" stroke="#9EAFC2" stroke-width="2" />
+              <circle cx="700" cy="390" r="14" fill="#1A2840" />
+              <text x="700" y="396" text-anchor="middle" fill="#9EAFC2" font-size="14" font-weight="bold" font-family="Courier New">4</text>
+            </g>
+
+            <g class="pit-stop-marker" data-stop="5" data-stop-id="ps5" tabindex="0" role="button"
+               aria-label="Pit Stop 5: Recovery Systems — click to open" style="cursor:pointer">
+              <circle cx="310" cy="450" r="22" fill="rgba(0,200,83,0.15)" stroke="#9EAFC2" stroke-width="2" />
+              <circle cx="310" cy="450" r="14" fill="#1A2840" />
+              <text x="310" y="456" text-anchor="middle" fill="#9EAFC2" font-size="14" font-weight="bold" font-family="Courier New">5</text>
+            </g>
+
+          </svg>
+        </div><!-- /.circuit-track -->
+
+        <!-- Pit Stop Content Overlay -->
+        <div id="pitstop-overlay" class="pitstop-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pitstop-badge">
+
+          <div class="pitstop-panel glass-card">
+
+            <div class="pitstop-header">
+              <span id="pitstop-badge" class="pitstop-badge lap-badge"></span>
+              <button id="pitstop-close" class="pitstop-close-btn btn btn-ghost" aria-label="Close pit stop panel">✕</button>
+            </div>
+
+            <div id="pitstop-content" class="pitstop-content">
+              <!-- Populated by JS -->
+            </div>
+
+            <div class="pitstop-footer">
+              <button id="pitstop-mark-complete" class="btn btn-primary" aria-label="Mark this pit stop as complete">
+                ✓ MARK COMPLETE
+              </button>
+            </div>
+
+          </div>
+
+        </div><!-- /#pitstop-overlay -->
+
+        <!-- Circuit Progress -->
+        <div class="circuit-progress" role="region" aria-label="Circuit progress tracker">
+          <h3>Pit Stop Progress</h3>
+          <div id="progress-stops" class="progress-stops" role="list" aria-label="Pit stop completion status">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <div id="lap2-next" class="hidden" style="text-align:center; margin-top:2rem;">
+          <button id="lap2-complete-btn" class="btn btn-primary btn-large" aria-label="Complete Lap 2 and proceed to Lap 3">
+            COMPLETE LAP 2 →
+          </button>
+        </div>
+
+      </div><!-- /.circuit-container -->
+
+    </section><!-- /#screen-lap2 -->
+
+
+    <!-- ========================
+         SCREEN: LAP 3
+    ======================== -->
+    <section id="screen-lap3" class="screen" aria-label="Lap 3: Strategy Lab">
+
+      <div class="screen-header">
+        <div class="lap-badge">LAP 3</div>
+        <h2 class="screen-title">Strategy Lab</h2>
+        <p class="screen-subtitle">Apply your productivity tools through hands-on activities</p>
+      </div>
+
+      <!-- Activity Tabs -->
+      <div class="activity-tabs" role="tablist" aria-label="Strategy lab activities">
+        <button class="activity-tab active" role="tab" data-activity="0"
+          id="tab-0" aria-controls="activity-0" aria-selected="true">
+          <span class="tab-num">1</span> Priority Matrix
+        </button>
+        <button class="activity-tab" role="tab" data-activity="1"
+          id="tab-1" aria-controls="activity-1" aria-selected="false">
+          <span class="tab-num">2</span> Day Builder
+        </button>
+        <button class="activity-tab" role="tab" data-activity="2"
+          id="tab-2" aria-controls="activity-2" aria-selected="false">
+          <span class="tab-num">3</span> Spot the Mistake
+        </button>
+        <button class="activity-tab" role="tab" data-activity="3"
+          id="tab-3" aria-controls="activity-3" aria-selected="false">
+          <span class="tab-num">4</span> Decision Call
+        </button>
+      </div>
+
+      <!-- Activities Container -->
+      <div class="activities-container" style="max-width:960px; margin:0 auto; padding:0 1.5rem;">
+
+        <!-- Activity 0: Priority Matrix -->
+        <div id="activity-0" class="activity-panel active" role="tabpanel" aria-labelledby="tab-0">
+
+          <div class="activity-intro glass-card">
+            <h3>The Eisenhower Matrix</h3>
+            <p>Drag each task card to the correct quadrant of the Eisenhower Matrix. Consider both
+              urgency and importance carefully — this is the foundation of strategic prioritisation.</p>
+            <div class="activity-score-display" aria-live="polite" id="matrix-score-display"></div>
+          </div>
+
+          <div class="matrix-container">
+
+            <div class="matrix-header-row" aria-hidden="true">
+              <div></div>
+              <div class="matrix-col-label">URGENT</div>
+              <div class="matrix-col-label">NOT URGENT</div>
+            </div>
+
+            <div class="matrix-body">
+
+              <div class="matrix-row-labels" aria-hidden="true">
+                <div class="matrix-row-label important-row">IMPORTANT</div>
+                <div class="matrix-row-label not-important-row">NOT IMPORTANT</div>
+              </div>
+
+              <div class="matrix-grid">
+
+                <div class="matrix-quadrant q1" role="region" aria-label="Quadrant 1: Do First — Urgent and Important">
+                  <div class="quadrant-label">
+                    <span class="q-num">Q1</span>
+                    <span class="q-name">DO FIRST</span>
+                    <span class="q-desc">Crisis &amp; Deadlines</span>
+                  </div>
+                  <div id="drop-q1" class="quadrant-drop-zone" role="region" aria-dropeffect="move" aria-label="Drop zone for Quadrant 1: Urgent and Important"></div>
+                </div>
+
+                <div class="matrix-quadrant q2" role="region" aria-label="Quadrant 2: Schedule — Not Urgent but Important">
+                  <div class="quadrant-label">
+                    <span class="q-num">Q2</span>
+                    <span class="q-name">SCHEDULE</span>
+                    <span class="q-desc">Growth &amp; Planning</span>
+                  </div>
+                  <div id="drop-q2" class="quadrant-drop-zone" role="region" aria-dropeffect="move" aria-label="Drop zone for Quadrant 2: Important, Not Urgent"></div>
+                </div>
+
+                <div class="matrix-quadrant q3" role="region" aria-label="Quadrant 3: Delegate — Urgent but Not Important">
+                  <div class="quadrant-label">
+                    <span class="q-num">Q3</span>
+                    <span class="q-name">DELEGATE</span>
+                    <span class="q-desc">Interruptions</span>
+                  </div>
+                  <div id="drop-q3" class="quadrant-drop-zone" role="region" aria-dropeffect="move" aria-label="Drop zone for Quadrant 3: Urgent, Not Important"></div>
+                </div>
+
+                <div class="matrix-quadrant q4" role="region" aria-label="Quadrant 4: Eliminate — Not Urgent, Not Important">
+                  <div class="quadrant-label">
+                    <span class="q-num">Q4</span>
+                    <span class="q-name">ELIMINATE</span>
+                    <span class="q-desc">Time Wasters</span>
+                  </div>
+                  <div id="drop-q4" class="quadrant-drop-zone" role="region" aria-dropeffect="move" aria-label="Drop zone for Quadrant 4: Not Urgent, Not Important"></div>
+                </div>
+
+              </div><!-- /.matrix-grid -->
+
+            </div><!-- /.matrix-body -->
+
+            <div id="task-cards" class="task-cards" role="list" aria-label="Task cards to sort into the matrix">
+              <!-- Populated by JS -->
+            </div>
+
+          </div><!-- /.matrix-container -->
+
+          <div class="activity-actions">
+            <button id="check-matrix-btn" class="btn btn-primary" aria-label="Check your matrix placement">CHECK ANSWERS</button>
+            <button id="reset-matrix-btn" class="btn btn-ghost" aria-label="Reset the matrix">RESET</button>
+          </div>
+
+          <div id="matrix-feedback" class="matrix-feedback hidden" role="alert" aria-live="polite">
+            <!-- Populated by JS -->
+          </div>
+
+        </div><!-- /#activity-0 -->
+
+
+        <!-- Activity 1: Day Builder -->
+        <div id="activity-1" class="activity-panel" role="tabpanel" aria-labelledby="tab-1">
+
+          <div class="activity-intro glass-card">
+            <h3>Build Your Optimal Race Day</h3>
+            <p>Drag each task block into its ideal time slot. Consider your energy levels throughout
+              the day — high-focus work needs your peak performance hours.</p>
+            <div class="activity-score-display" aria-live="polite" id="schedule-score-display"></div>
+          </div>
+
+          <div id="schedule-builder" class="schedule-builder">
+            <div id="schedule-slots" class="schedule-slots" aria-label="Time slots for the day">
+              <!-- Populated by JS -->
+            </div>
+            <div id="schedule-tasks" class="schedule-tasks" aria-label="Task blocks to schedule">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <div class="activity-actions">
+            <button id="check-schedule-btn" class="btn btn-primary" aria-label="Check your schedule">CHECK SCHEDULE</button>
+          </div>
+
+          <div id="schedule-feedback" class="schedule-feedback hidden" role="alert" aria-live="polite">
+            <!-- Populated by JS -->
+          </div>
+
+        </div><!-- /#activity-1 -->
+
+
+        <!-- Activity 2: Spot the Mistake -->
+        <div id="activity-2" class="activity-panel" role="tabpanel" aria-labelledby="tab-2">
+
+          <div class="activity-intro glass-card">
+            <h3>Identify the Productivity Blind Spots</h3>
+            <p>Review each scenario and click on the behaviour that is damaging productivity.
+              Some scenarios have multiple issues — find them all.</p>
+            <div class="activity-score-display" aria-live="polite" id="mistake-score-display"></div>
+          </div>
+
+          <div id="mistake-scenarios" class="mistake-scenarios" role="list" aria-label="Productivity scenarios">
+            <!-- Populated by JS -->
+          </div>
+
+          <div id="mistake-feedback" class="mistake-feedback hidden" role="alert" aria-live="polite">
+            <!-- Populated by JS -->
+          </div>
+
+        </div><!-- /#activity-2 -->
+
+
+        <!-- Activity 3: Decision Call -->
+        <div id="activity-3" class="activity-panel" role="tabpanel" aria-labelledby="tab-3">
+
+          <div class="activity-intro glass-card">
+            <h3>Race Day Decision Call</h3>
+            <p>You're under race conditions. Make rapid, high-quality decisions for each scenario.
+              Consider both immediate impact and long-term consequences.</p>
+            <div class="activity-score-display" aria-live="polite" id="decision-score-display"></div>
+          </div>
+
+          <div id="decision-scenarios" class="decision-scenarios" role="list" aria-label="Decision scenarios">
+            <!-- Populated by JS -->
+          </div>
+
+        </div><!-- /#activity-3 -->
+
+      </div><!-- /.activities-container -->
+
+      <div id="lap3-next" class="hidden" style="text-align:center; margin-top:2rem; padding-bottom:1rem;">
+        <button id="lap3-complete-btn" class="btn btn-primary btn-large" aria-label="Complete Lap 3 and proceed to Lap 4">
+          COMPLETE LAP 3 →
+        </button>
+      </div>
+
+    </section><!-- /#screen-lap3 -->
+
+
+    <!-- ========================
+         SCREEN: LAP 4
+    ======================== -->
+    <section id="screen-lap4" class="screen" aria-label="Lap 4: Race Simulation">
+
+      <div class="screen-header">
+        <div class="lap-badge">LAP 4</div>
+        <h2 class="screen-title">Race Simulation</h2>
+        <p class="screen-subtitle">Navigate a full workday — manage your energy, time and focus</p>
+      </div>
+
+      <div class="simulation-container">
+
+        <!-- Dashboard -->
+        <div class="sim-dashboard glass-card" role="region" aria-label="Race simulation dashboard">
+
+          <div class="sim-clock">
+            <div class="clock-label">RACE CLOCK</div>
+            <div id="sim-time" class="clock-time mono" aria-live="polite" aria-label="Current simulation time">09:00</div>
+          </div>
+
+          <div class="sim-metrics" aria-label="Performance metrics">
+
+            <div class="sim-metric-bars">
+
+              <div class="metric-bar-item" aria-label="Energy level">
+                <span class="metric-label">Energy</span>
+                <div class="metric-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80" aria-label="Energy">
+                  <div id="bar-energy" class="metric-bar-fill energy" style="width:80%"></div>
+                </div>
+                <span id="val-energy" class="metric-value mono">80</span>
+              </div>
+
+              <div class="metric-bar-item" aria-label="Time management">
+                <span class="metric-label">Time</span>
+                <div class="metric-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-label="Time remaining">
+                  <div id="bar-time" class="metric-bar-fill time" style="width:100%"></div>
+                </div>
+                <span id="val-time" class="metric-value mono">100</span>
+              </div>
+
+              <div class="metric-bar-item" aria-label="Stress level">
+                <span class="metric-label">Stress</span>
+                <div class="metric-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="20" aria-label="Stress level">
+                  <div id="bar-stress" class="metric-bar-fill stress" style="width:20%"></div>
+                </div>
+                <span id="val-stress" class="metric-value mono">20</span>
+              </div>
+
+              <div class="metric-bar-item" aria-label="Performance score">
+                <span class="metric-label">Performance</span>
+                <div class="metric-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="75" aria-label="Performance">
+                  <div id="bar-performance" class="metric-bar-fill performance" style="width:75%"></div>
+                </div>
+                <span id="val-performance" class="metric-value mono">75</span>
+              </div>
+
+            </div><!-- /.sim-metric-bars -->
+
+            <div class="confidence-display" aria-label="Confidence rating">
+              <span class="metric-label">Confidence</span>
+              <div id="confidence-stars" class="confidence-stars" aria-live="polite" aria-label="3 out of 5 stars">★★★☆☆</div>
+            </div>
+
+          </div><!-- /.sim-metrics -->
+
+        </div><!-- /.sim-dashboard -->
+
+        <!-- Simulation Stage -->
+        <div class="sim-stage" role="region" aria-label="Current simulation event">
+
+          <div class="event-counter" aria-live="polite" id="event-counter">Event 1 of 8</div>
+
+          <div class="sim-event glass-card" id="sim-event" aria-live="polite">
+            <!-- Populated by JS -->
+          </div>
+
+        </div><!-- /.sim-stage -->
+
+      </div><!-- /.simulation-container -->
+
+      <!-- Results (shown after simulation) -->
+      <div id="sim-results" class="sim-results hidden" role="region" aria-label="Simulation results" aria-live="polite">
+        <!-- Populated by JS -->
+      </div>
+
+    </section><!-- /#screen-lap4 -->
+
+
+    <!-- ========================
+         SCREEN: PIT CHALLENGE
+    ======================== -->
+    <section id="screen-pitchallenge" class="screen" aria-label="Pit Stop Challenge">
+
+      <div class="screen-header">
+        <div class="lap-badge challenge">⚡ CHALLENGE</div>
+        <h2 class="screen-title">Pit Stop Challenge</h2>
+        <p class="screen-subtitle">Beat the clock — 10 rapid-fire questions in 90 seconds</p>
+      </div>
+
+      <div class="challenge-container">
+
+        <!-- Timer -->
+        <div class="challenge-timer glass-card" role="timer" aria-label="Challenge countdown timer">
+          <div id="challenge-timer" class="timer-display mono" aria-live="assertive">90</div>
+          <div class="timer-label">SECONDS REMAINING</div>
+          <div class="timer-track" aria-hidden="true">
+            <div id="timer-fill" class="timer-fill" style="width:100%"></div>
+          </div>
+        </div>
+
+        <!-- Question Stage -->
+        <div class="challenge-stage">
+
+          <div class="challenge-progress" aria-live="polite" aria-label="Challenge progress">
+            Question <span id="challenge-q-current">0</span> of <span id="challenge-q-total">10</span>
+          </div>
+
+          <div id="challenge-question" class="challenge-question glass-card">
+            <div class="challenge-start">
+              <h3>Ready for the Pit Stop Challenge?</h3>
+              <p>Answer 10 questions as fast as you can. Every second counts — just like a real pit stop.</p>
+              <button id="start-challenge-btn" class="btn btn-primary btn-large" aria-label="Start the pit stop challenge">
+                <span aria-hidden="true">⚡</span> START CHALLENGE
+              </button>
+            </div>
+          </div><!-- /#challenge-question -->
+
+          <!-- Score tracker -->
+          <div class="challenge-score-track" aria-label="Running score">
+            <div id="challenge-score-dots" class="challenge-score-dots" role="list" aria-label="Answer history">
+              <!-- Populated by JS -->
+            </div>
+            <div class="challenge-total">
+              Score: <span id="challenge-score" class="mono" aria-live="polite">0</span>
+            </div>
+          </div>
+
+        </div><!-- /.challenge-stage -->
+
+      </div><!-- /.challenge-container -->
+
+    </section><!-- /#screen-pitchallenge -->
+
+
+    <!-- ========================
+         SCREEN: COACHING
+    ======================== -->
+    <section id="screen-coaching" class="screen" aria-label="Coaching Session">
+
+      <div class="screen-header">
+        <div class="lap-badge coaching">💬 COACHING</div>
+        <h2 class="screen-title">Coaching Session</h2>
+        <p class="screen-subtitle">One-on-one with your Race Director</p>
+      </div>
+
+      <div class="coaching-container">
+
+        <div class="coaching-chat glass-card">
+
+          <div class="coaching-chat-header">
+            <div class="coach-avatar" aria-hidden="true">🏎</div>
+            <div class="coach-info">
+              <div class="coach-name">Alex Chen</div>
+              <div class="coach-title">Performance Director, Team Precision</div>
+            </div>
+            <div id="coaching-progress" class="coaching-progress" aria-label="Coaching progress" aria-live="polite">
+              Topic 1 of 5
+            </div>
+          </div>
+
+          <div id="chat-messages" class="chat-messages" role="log" aria-label="Coaching conversation" aria-live="polite">
+            <!-- Populated by JS -->
+          </div>
+
+          <div id="chat-options" class="chat-options" role="group" aria-label="Response options">
+            <!-- Populated by JS -->
+          </div>
+
+        </div><!-- /.coaching-chat -->
+
+      </div><!-- /.coaching-container -->
+
+    </section><!-- /#screen-coaching -->
+
+
+    <!-- ========================
+         SCREEN: DEBRIEF
+    ======================== -->
+    <section id="screen-debrief" class="screen" aria-label="Debrief">
+
+      <div class="screen-header">
+        <div class="lap-badge debrief">📊 DEBRIEF</div>
+        <h2 class="screen-title">Race Debrief</h2>
+        <p class="screen-subtitle">Your complete performance analysis</p>
+      </div>
+
+      <div id="debrief-container" class="debrief-container" role="region" aria-label="Debrief analysis">
+        <!-- Populated by JS -->
+      </div>
+
+      <div style="text-align:center; margin-top:2rem; padding-bottom:1rem;">
+        <button id="go-action-plan-btn" class="btn btn-primary btn-large" aria-label="Proceed to action plan">
+          BUILD ACTION PLAN →
+        </button>
+      </div>
+
+    </section><!-- /#screen-debrief -->
+
+
+    <!-- ========================
+         SCREEN: ACTION PLAN
+    ======================== -->
+    <section id="screen-actionplan" class="screen" aria-label="Action Plan">
+
+      <div class="screen-header">
+        <div class="lap-badge action">📋 ACTION PLAN</div>
+        <h2 class="screen-title">Your 30-Day Pit Strategy</h2>
+        <p class="screen-subtitle">Commit to specific changes — make them non-negotiable</p>
+      </div>
+
+      <div class="action-container">
+
+        <div class="action-grid">
+
+          <!-- STOP -->
+          <div class="action-card glass-card stop-card">
+            <div class="action-card-header">
+              <span class="action-card-icon" aria-hidden="true">🔴</span>
+              <h3 class="action-card-title">STOP</h3>
+            </div>
+            <p class="action-card-prompt">What one behaviour will you stop that is burning fuel without producing results?</p>
+            <textarea id="action-stop" class="action-textarea" rows="4"
+              placeholder="e.g. Checking email first thing in the morning before my deep-work block..."
+              aria-label="What will you stop doing?"></textarea>
+          </div>
+
+          <!-- START -->
+          <div class="action-card glass-card start-card">
+            <div class="action-card-header">
+              <span class="action-card-icon" aria-hidden="true">🟢</span>
+              <h3 class="action-card-title">START</h3>
+            </div>
+            <p class="action-card-prompt">What one new high-performance habit will you install in the next 30 days?</p>
+            <textarea id="action-start" class="action-textarea" rows="4"
+              placeholder="e.g. A 90-minute deep-work block each morning from 08:00–09:30..."
+              aria-label="What will you start doing?"></textarea>
+          </div>
+
+          <!-- CONTINUE -->
+          <div class="action-card glass-card continue-card">
+            <div class="action-card-header">
+              <span class="action-card-icon" aria-hidden="true">🔵</span>
+              <h3 class="action-card-title">CONTINUE</h3>
+            </div>
+            <p class="action-card-prompt">What existing productivity strength will you protect and amplify?</p>
+            <textarea id="action-continue" class="action-textarea" rows="4"
+              placeholder="e.g. My weekly review every Friday afternoon to reset priorities..."
+              aria-label="What will you continue doing?"></textarea>
+          </div>
+
+          <!-- COMMIT -->
+          <div class="action-card glass-card commit-card">
+            <div class="action-card-header">
+              <span class="action-card-icon" aria-hidden="true">🏁</span>
+              <h3 class="action-card-title">COMMIT</h3>
+            </div>
+            <p class="action-card-prompt">Write one specific, measurable commitment for the next 30 days.</p>
+            <textarea id="action-commitment" class="action-textarea" rows="4"
+              placeholder="e.g. By day 30, I will have completed my top-3 quarterly priorities and reduced reactive work by 40%..."
+              aria-label="What is your specific 30-day commitment?"></textarea>
+          </div>
+
+        </div><!-- /.action-grid -->
+
+        <div class="action-export-section">
+
+          <div id="action-preview" class="action-preview glass-card" role="region" aria-label="Action plan preview">
+            <h3>Your Pit Strategy Preview</h3>
+            <div id="preview-content" class="preview-content">
+              <p class="preview-empty">Start filling in your action plan above to see your preview here.</p>
+            </div>
+          </div>
+
+          <div class="action-buttons">
+            <button id="export-pdf-btn" class="btn btn-ghost" aria-label="Export action plan as PDF">
+              📄 EXPORT PDF
+            </button>
+            <button id="complete-module-btn" class="btn btn-success btn-large" aria-label="Complete the module and view your results">
+              🏁 COMPLETE MODULE
+            </button>
+          </div>
+
+        </div><!-- /.action-export-section -->
+
+      </div><!-- /.action-container -->
+
+    </section><!-- /#screen-actionplan -->
+
+
+    <!-- ========================
+         SCREEN: COMPLETE
+    ======================== -->
+    <section id="screen-complete" class="screen" aria-label="Module completion">
+
+      <div id="completion-container" class="completion-container">
+        <!-- Fully populated by JS -->
+      </div>
+
+    </section><!-- /#screen-complete -->
+
+  </main><!-- /#main-content -->
+
+
+  <!-- ============================================================
+       BOTTOM NAV
+  ============================================================ -->
+  <nav id="bottom-nav" class="bottom-nav hidden" aria-label="Screen navigation">
+
+    <button id="prev-btn" class="btn btn-ghost nav-btn" aria-label="Go to previous screen">
+      ← PREV
+    </button>
+
+    <div class="bottom-nav-center">
+      <div class="bottom-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Module progress">
+        <div id="bottom-progress-fill" class="bottom-progress-fill" style="width:0%"></div>
+      </div>
+      <span id="bottom-screen-label" aria-live="polite">Welcome</span>
+    </div>
+
+    <button id="next-btn" class="btn btn-primary nav-btn" aria-label="Go to next screen">
+      NEXT →
+    </button>
+
+  </nav>
+
+  <!-- ============================================================
+       SCRIPTS
+  ============================================================ -->
+  <script src="js/content.js"></script>
+  <script src="js/scorm.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
